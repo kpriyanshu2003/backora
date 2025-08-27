@@ -1,6 +1,7 @@
+import "./globals.css";
 import type React from "react";
 import type { Metadata } from "next";
-import "./globals.css";
+import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: "Backora - Server-side code, sorted.",
@@ -14,7 +15,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="dark">
-      <body className={`font-sans antialiased`}>{children}</body>
+      <body className={`font-mono antialiased`}>
+        <div>{children}</div>
+        <Footer />
+      </body>
     </html>
   );
 }

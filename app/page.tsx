@@ -12,93 +12,50 @@ import {
   Code2,
   Shield,
   Search,
-  Upload,
   Star,
-  Terminal,
   Database,
-  Server,
+  Terminal,
+  Plus,
 } from "lucide-react";
 import Link from "next/link";
 
 export default function LandingPage() {
   return (
     <div className="min-h-screen bg-background">
-      {/* Header */}
-      <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-50">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center space-x-2">
-            <Terminal className="h-8 w-8 text-accent" />
-            <span className="text-2xl font-bold font-mono text-foreground">
-              Backora
-            </span>
-          </div>
-          <nav className="hidden md:flex items-center space-x-6">
-            <Link
-              href="#features"
-              className="text-muted-foreground hover:text-foreground transition-colors"
-            >
-              Features
-            </Link>
-            <Link
-              href="#snippets"
-              className="text-muted-foreground hover:text-foreground transition-colors"
-            >
-              Snippets
-            </Link>
-            <Link
-              href="/dashboard"
-              className="text-muted-foreground hover:text-foreground transition-colors"
-            >
-              Dashboard
-            </Link>
-          </nav>
-          <div className="flex items-center space-x-3">
-            <Button variant="ghost" size="sm">
-              Sign In
-            </Button>
-            <Button
-              size="sm"
-              className="bg-accent text-accent-foreground hover:bg-accent/90"
-            >
-              Get Started
-            </Button>
-          </div>
-        </div>
-      </header>
-
       {/* Hero Section */}
-      <section className="py-20 px-4">
+      <section className="min-h-screen grid place-items-center">
         <div className="container mx-auto text-center max-w-4xl">
-          <div className="mb-6">
-            <Badge variant="secondary" className="mb-4 text-sm font-mono">
-              <Server className="h-3 w-3 mr-1" />
-              Backend Developer Platform
-            </Badge>
+          <div className="flex items-center space-x-2 justify-center">
+            <Terminal className="h-8 w-8 text-accent" />
+            <h1 className="text-4xl md:text-6xl font-bold font-mono text-foreground">
+              Backora
+            </h1>
           </div>
-          <h1 className="text-5xl md:text-7xl font-bold mb-6 text-balance">
-            Server-side code, <span className="text-accent">sorted.</span>
-          </h1>
-          <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto text-pretty">
-            A secure hub for clean, organized server-side code snippets. Store,
-            share, and discover backend solutions with confidence.
+
+          <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto text-pretty my-10">
+            Store, share, and discover backend code with confidence.
           </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button
-              size="lg"
-              className="bg-accent text-accent-foreground hover:bg-accent/90 text-lg px-8"
-            >
-              <Code2 className="mr-2 h-5 w-5" />
-              Explore Code
-            </Button>
-            <Button
-              size="lg"
-              variant="outline"
-              className="text-lg px-8 bg-transparent"
-            >
-              <Upload className="mr-2 h-5 w-5" />
-              Upload Snippet
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Button>
+
+          <div className="flex flex-col sm:flex-row gap-4 justify-center transition-all duration-300">
+            <Link href={"/explore"}>
+              <Button
+                size="lg"
+                className="bg-accent text-accent-foreground hover:bg-accent/80 text-lg px-8 cursor-pointer min-w-40"
+              >
+                <Code2 className="mr-2 h-5 w-5" />
+                Explore
+              </Button>
+            </Link>
+            <Link href={"/create"}>
+              <Button
+                size="lg"
+                variant="outline"
+                className="text-lg px-8 bg-transparent cursor-pointer hover:text-foreground min-w-40"
+              >
+                <Plus className="mr-2 h-5 w-5" />
+                Create
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
@@ -119,7 +76,7 @@ export default function LandingPage() {
                     auth-middleware.js
                   </span>
                 </div>
-                <div className="flex items-center space-x-2">
+                <div className="flex items-center space-x-2 cursor-default">
                   <Badge variant="secondary" className="text-xs">
                     Node.js
                   </Badge>
@@ -275,44 +232,6 @@ module.exports = authMiddleware;`}
           </div>
         </div>
       </section>
-
-      {/* Footer */}
-      <footer className="border-t border-border bg-card/30 py-12 px-4">
-        <div className="container mx-auto max-w-6xl">
-          <div className="flex flex-col md:flex-row justify-between items-center">
-            <div className="flex items-center space-x-2 mb-4 md:mb-0">
-              <Terminal className="h-6 w-6 text-accent" />
-              <span className="text-xl font-bold font-mono">Backora</span>
-            </div>
-            <div className="flex items-center space-x-6 text-sm text-muted-foreground">
-              <Link
-                href="/privacy"
-                className="hover:text-foreground transition-colors"
-              >
-                Privacy
-              </Link>
-              <Link
-                href="/terms"
-                className="hover:text-foreground transition-colors"
-              >
-                Terms
-              </Link>
-              <Link
-                href="/docs"
-                className="hover:text-foreground transition-colors"
-              >
-                Docs
-              </Link>
-              <Link
-                href="/support"
-                className="hover:text-foreground transition-colors"
-              >
-                Support
-              </Link>
-            </div>
-          </div>
-        </div>
-      </footer>
     </div>
   );
 }
