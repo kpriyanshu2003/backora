@@ -18,6 +18,7 @@ import {
   AlertCircle,
   CheckCircle,
 } from "lucide-react";
+import { addProject } from "@/actions/project";
 
 interface ProjectFile {
   name: string;
@@ -39,10 +40,6 @@ interface Project {
   brief: string;
   projectStructure: ProjectStructureItem;
   files: ProjectFile[];
-}
-
-interface ApiError {
-  error: string;
 }
 
 interface ProjectStructureItemProps {
@@ -122,19 +119,15 @@ export default function Create() {
     setSuccess("");
 
     try {
-      const response = await fetch("/api/projects", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(newProject),
-      });
+      // Use server action instead of fetch
+      const result = await addProject(newProject);
 
-      if (response.ok) {
+      if (result.success) {
         resetForm();
-        setSuccess("Project added successfully!");
+        setSuccess(result.message);
         setTimeout(() => setSuccess(""), 5000);
       } else {
-        const errorData: ApiError = await response.json();
-        setError(errorData.error || "Failed to add project");
+        setError(result.message);
       }
     } catch (err) {
       setError("Network error. Please check your connection and try again.");

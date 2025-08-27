@@ -1,0 +1,58 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Project {
+  id        String @id @default(cuid())
+  title     String
+  languages String
+  desc      String
+  link      String 
+  brief     String @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  structure ProjectStructure[]
+  files     ProjectFile[]
+
+  @@map("projects")
+}
+
+model ProjectStructure {
+  id        String @id @default(cuid())
+  projectId String
+  name      String
+  type      String // "folder" or "file"
+
+  // Self-referential for infinite nesting
+  parentId String?
+  parent   ProjectStructure?  @relation("StructureNesting", fields: [parentId], references: [id])
+  children ProjectStructure[] @relation("StructureNesting")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@map("project_structures")
+}
+
+model ProjectFile {
+  id        String @id @default(cuid())
+  projectId String
+  name      String
+  content   String @db.Text
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  project Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@map("project_files")
+}
