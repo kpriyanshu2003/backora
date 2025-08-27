@@ -13,28 +13,22 @@ function Footer() {
           </div>
           <div className="flex items-center space-x-6 text-sm text-muted-foreground">
             <Link
-              href="/privacy"
+              href="https://github.com/kpriyanshu2003"
               className="hover:text-foreground transition-colors"
             >
-              Privacy
+              Github
             </Link>
             <Link
-              href="/terms"
+              href="https://linkedin.com/in/kpriyanshu2003"
               className="hover:text-foreground transition-colors"
             >
-              Terms
+              LinkedIn
             </Link>
             <Link
-              href="/docs"
+              href="https://x.com/kpriyanshu2003"
               className="hover:text-foreground transition-colors"
             >
-              Docs
-            </Link>
-            <Link
-              href="/support"
-              className="hover:text-foreground transition-colors"
-            >
-              Support
+              X
             </Link>
           </div>
         </div>

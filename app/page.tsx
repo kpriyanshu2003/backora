@@ -16,6 +16,7 @@ import {
   Database,
   Terminal,
   Plus,
+  Pencil,
 } from "lucide-react";
 import Link from "next/link";
 
@@ -52,8 +53,8 @@ export default function LandingPage() {
                 variant="outline"
                 className="text-lg px-8 bg-transparent cursor-pointer hover:text-foreground min-w-40"
               >
-                <Plus className="mr-2 h-5 w-5" />
-                Create
+                <Pencil className="mr-2 h-5 w-5" />
+                Contribute
               </Button>
             </Link>
           </div>
