@@ -1,102 +1,317 @@
-import Image from "next/image";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import {
+  ArrowRight,
+  Code2,
+  Shield,
+  Search,
+  Upload,
+  Star,
+  Terminal,
+  Database,
+  Server,
+} from "lucide-react";
+import Link from "next/link";
 
-export default function Home() {
+export default function LandingPage() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
-
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+    <div className="min-h-screen bg-background">
+      {/* Header */}
+      <header className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-50">
+        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+          <div className="flex items-center space-x-2">
+            <Terminal className="h-8 w-8 text-accent" />
+            <span className="text-2xl font-bold font-mono text-foreground">
+              Backora
+            </span>
+          </div>
+          <nav className="hidden md:flex items-center space-x-6">
+            <Link
+              href="#features"
+              className="text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Features
+            </Link>
+            <Link
+              href="#snippets"
+              className="text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Snippets
+            </Link>
+            <Link
+              href="/dashboard"
+              className="text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Dashboard
+            </Link>
+          </nav>
+          <div className="flex items-center space-x-3">
+            <Button variant="ghost" size="sm">
+              Sign In
+            </Button>
+            <Button
+              size="sm"
+              className="bg-accent text-accent-foreground hover:bg-accent/90"
+            >
+              Get Started
+            </Button>
+          </div>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </header>
+
+      {/* Hero Section */}
+      <section className="py-20 px-4">
+        <div className="container mx-auto text-center max-w-4xl">
+          <div className="mb-6">
+            <Badge variant="secondary" className="mb-4 text-sm font-mono">
+              <Server className="h-3 w-3 mr-1" />
+              Backend Developer Platform
+            </Badge>
+          </div>
+          <h1 className="text-5xl md:text-7xl font-bold mb-6 text-balance">
+            Server-side code, <span className="text-accent">sorted.</span>
+          </h1>
+          <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto text-pretty">
+            A secure hub for clean, organized server-side code snippets. Store,
+            share, and discover backend solutions with confidence.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button
+              size="lg"
+              className="bg-accent text-accent-foreground hover:bg-accent/90 text-lg px-8"
+            >
+              <Code2 className="mr-2 h-5 w-5" />
+              Explore Code
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              className="text-lg px-8 bg-transparent"
+            >
+              <Upload className="mr-2 h-5 w-5" />
+              Upload Snippet
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Code Preview Section */}
+      <section className="py-16 px-4">
+        <div className="container mx-auto max-w-6xl">
+          <Card className="bg-card border-border overflow-hidden">
+            <CardHeader className="bg-muted/30 border-b border-border">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center space-x-2">
+                  <div className="flex space-x-1">
+                    <div className="w-3 h-3 rounded-full bg-destructive"></div>
+                    <div className="w-3 h-3 rounded-full bg-chart-5"></div>
+                    <div className="w-3 h-3 rounded-full bg-accent"></div>
+                  </div>
+                  <span className="text-sm font-mono text-muted-foreground">
+                    auth-middleware.js
+                  </span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <Badge variant="secondary" className="text-xs">
+                    Node.js
+                  </Badge>
+                  <Badge variant="secondary" className="text-xs">
+                    Express
+                  </Badge>
+                </div>
+              </div>
+            </CardHeader>
+            <CardContent className="p-0">
+              <pre className="p-6 text-sm font-mono overflow-x-auto">
+                <code className="text-foreground">
+                  {`const jwt = require('jsonwebtoken');
+const { promisify } = require('util');
+
+const authMiddleware = async (req, res, next) => {
+  try {
+    const token = req.headers.authorization?.split(' ')[1];
+    
+    if (!token) {
+      return res.status(401).json({ 
+        error: 'Access denied. No token provided.' 
+      });
+    }
+
+    const decoded = await promisify(jwt.verify)(
+      token, 
+      process.env.JWT_SECRET
+    );
+    
+    req.user = decoded;
+    next();
+  } catch (error) {
+    res.status(400).json({ error: 'Invalid token.' });
+  }
+};
+
+module.exports = authMiddleware;`}
+                </code>
+              </pre>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section id="features" className="py-20 px-4">
+        <div className="container mx-auto max-w-6xl">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-4">
+              Built for Backend Developers
+            </h2>
+            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+              Everything you need to organize, secure, and share your
+              server-side code snippets.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <Card className="bg-card border-border hover:border-primary/50 transition-colors">
+              <CardHeader>
+                <Shield className="h-12 w-12 text-accent mb-4" />
+                <CardTitle className="text-xl">Security First</CardTitle>
+                <CardDescription>
+                  Built-in security scoring and vulnerability detection for all
+                  your code snippets.
+                </CardDescription>
+              </CardHeader>
+            </Card>
+
+            <Card className="bg-card border-border hover:border-primary/50 transition-colors">
+              <CardHeader>
+                <Search className="h-12 w-12 text-primary mb-4" />
+                <CardTitle className="text-xl">Smart Search</CardTitle>
+                <CardDescription>
+                  Find exactly what you need with intelligent search across
+                  languages and frameworks.
+                </CardDescription>
+              </CardHeader>
+            </Card>
+
+            <Card className="bg-card border-border hover:border-primary/50 transition-colors">
+              <CardHeader>
+                <Database className="h-12 w-12 text-secondary mb-4" />
+                <CardTitle className="text-xl">Organized Library</CardTitle>
+                <CardDescription>
+                  Keep your code snippets organized with tags, categories, and
+                  custom collections.
+                </CardDescription>
+              </CardHeader>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Language Tags Section */}
+      <section className="py-16 px-4 bg-muted/20">
+        <div className="container mx-auto max-w-4xl text-center">
+          <h3 className="text-2xl font-bold mb-8">
+            Supports All Backend Languages
+          </h3>
+          <div className="flex flex-wrap justify-center gap-3">
+            {[
+              "Node.js",
+              "Python",
+              "Go",
+              "Java",
+              "PHP",
+              "Ruby",
+              "C#",
+              "Rust",
+              "Kotlin",
+              "TypeScript",
+            ].map((lang) => (
+              <Badge
+                key={lang}
+                variant="outline"
+                className="text-sm py-2 px-4 font-mono"
+              >
+                {lang}
+              </Badge>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 px-4">
+        <div className="container mx-auto max-w-4xl text-center">
+          <h2 className="text-4xl font-bold mb-6">
+            Ready to organize your code?
+          </h2>
+          <p className="text-xl text-muted-foreground mb-8">
+            Join thousands of developers who trust Backora with their
+            server-side snippets.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button
+              size="lg"
+              className="bg-accent text-accent-foreground hover:bg-accent/90 text-lg px-8"
+            >
+              <Star className="mr-2 h-5 w-5" />
+              Start Free
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              className="text-lg px-8 bg-transparent"
+            >
+              View Dashboard
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="border-t border-border bg-card/30 py-12 px-4">
+        <div className="container mx-auto max-w-6xl">
+          <div className="flex flex-col md:flex-row justify-between items-center">
+            <div className="flex items-center space-x-2 mb-4 md:mb-0">
+              <Terminal className="h-6 w-6 text-accent" />
+              <span className="text-xl font-bold font-mono">Backora</span>
+            </div>
+            <div className="flex items-center space-x-6 text-sm text-muted-foreground">
+              <Link
+                href="/privacy"
+                className="hover:text-foreground transition-colors"
+              >
+                Privacy
+              </Link>
+              <Link
+                href="/terms"
+                className="hover:text-foreground transition-colors"
+              >
+                Terms
+              </Link>
+              <Link
+                href="/docs"
+                className="hover:text-foreground transition-colors"
+              >
+                Docs
+              </Link>
+              <Link
+                href="/support"
+                className="hover:text-foreground transition-colors"
+              >
+                Support
+              </Link>
+            </div>
+          </div>
+        </div>
       </footer>
     </div>
   );
