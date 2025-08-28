@@ -8,12 +8,12 @@ datasource db {
 }
 
 model Project {
-  id        String @id @default(cuid())
-  title     String
-  languages String
-  desc      String
-  link      String 
-  brief     String @db.Text
+  id          String   @id @default(cuid())
+  title       String
+  tags        String[]
+  description String
+  link        String
+  brief       String   @db.Text
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

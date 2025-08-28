@@ -19,28 +19,11 @@ import {
   CheckCircle,
 } from "lucide-react";
 import { addProject } from "@/actions/project";
-
-interface ProjectFile {
-  name: string;
-  content: string;
-}
-
-interface ProjectStructureItem {
-  name: string;
-  type: "folder" | "file";
-  children?: ProjectStructureItem[];
-}
-
-interface Project {
-  id?: string;
-  title: string;
-  languages: string;
-  desc: string;
-  link: string;
-  brief: string;
-  projectStructure: ProjectStructureItem;
-  files: ProjectFile[];
-}
+import {
+  ProjectData,
+  ProjectFile,
+  ProjectStructureItem,
+} from "@/@types/project";
 
 interface ProjectStructureItemProps {
   item: ProjectStructureItem;
@@ -50,19 +33,25 @@ interface ProjectStructureItemProps {
   isRoot?: boolean;
 }
 
+interface Project extends Omit<ProjectData, "tags"> {
+  tags: string;
+}
+
+const emptyProject: Project = {
+  title: "",
+  tags: "",
+  desc: "",
+  link: "",
+  brief: "",
+  projectStructure: { name: "root", type: "folder", children: [] },
+  files: [],
+};
+
 export default function Create() {
   const [loading, setLoading] = useState<boolean>(false);
   const [error, setError] = useState<string>("");
   const [success, setSuccess] = useState<string>("");
-  const [newProject, setNewProject] = useState<Project>({
-    title: "",
-    languages: "",
-    desc: "",
-    link: "",
-    brief: "",
-    projectStructure: { name: "root", type: "folder", children: [] },
-    files: [],
-  });
+  const [newProject, setNewProject] = useState<Project>(emptyProject);
 
   const handleInputChange = useCallback(
     (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>): void => {
@@ -98,17 +87,7 @@ export default function Create() {
     }));
   }, []);
 
-  const resetForm = useCallback((): void => {
-    setNewProject({
-      title: "",
-      languages: "",
-      desc: "",
-      link: "",
-      brief: "",
-      projectStructure: { name: "root", type: "folder", children: [] },
-      files: [],
-    });
-  }, []);
+  const resetForm = useCallback(() => setNewProject(emptyProject), []);
 
   const handleSubmit = async (
     e: React.FormEvent<HTMLFormElement>
@@ -119,8 +98,14 @@ export default function Create() {
     setSuccess("");
 
     try {
-      // Use server action instead of fetch
-      const result = await addProject(newProject);
+      const data: ProjectData = {
+        ...newProject,
+        tags: newProject.tags
+          .split(",")
+          .map((tag) => tag.trim())
+          .filter(Boolean),
+      };
+      const result = await addProject(data);
 
       if (result.success) {
         resetForm();
@@ -368,10 +353,10 @@ export default function Create() {
                   className="font-medium py-6 !bg-gray-300/10"
                 />
                 <Input
-                  name="languages"
-                  value={newProject.languages}
+                  name="tags"
+                  value={newProject.tags}
                   onChange={handleInputChange}
-                  placeholder="Languages (comma-separated)"
+                  placeholder="Tags (comma-separated)"
                   required
                   className=" py-6 !bg-gray-300/10"
                 />
@@ -408,9 +393,9 @@ export default function Create() {
               />
 
               {/* Language Preview */}
-              {newProject.languages && (
+              {newProject.tags && (
                 <div className="flex flex-wrap gap-2">
-                  {parseLanguages(newProject.languages).map((lang, index) => (
+                  {parseLanguages(newProject.tags).map((lang, index) => (
                     <Badge key={index} variant="secondary">
                       {lang}
                     </Badge>

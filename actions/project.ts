@@ -1,27 +1,7 @@
 "use server";
 
+import { ProjectData, ProjectStructureItem } from "@/@types/project";
 import prisma from "@/prisma/prisma";
-
-interface ProjectStructureItem {
-  name: string;
-  type: "folder" | "file";
-  children?: ProjectStructureItem[];
-}
-
-interface ProjectFile {
-  name: string;
-  content: string;
-}
-
-interface ProjectData {
-  title: string;
-  languages: string;
-  desc: string;
-  link: string;
-  brief: string;
-  projectStructure: ProjectStructureItem;
-  files: ProjectFile[];
-}
 
 // Helper function to recursively create project structure
 async function createProjectStructure(
@@ -51,23 +31,19 @@ async function createProjectStructure(
 
 export async function addProject(data: ProjectData) {
   try {
-    // Start a transaction to ensure data consistency
     const result = await prisma.$transaction(async (tx) => {
-      // Create the main project
       const project = await tx.project.create({
         data: {
           title: data.title,
-          languages: data.languages,
+          tags: data.tags,
           desc: data.desc,
           link: data.link,
           brief: data.brief,
         },
       });
 
-      // Create project structure
       await createProjectStructure(tx, project.id, data.projectStructure);
 
-      // Create project files
       if (data.files && data.files.length > 0) {
         await tx.projectFile.createMany({
           data: data.files.map((file) => ({
@@ -155,14 +131,16 @@ export async function getProjects() {
         id: true,
         title: true,
         desc: true,
-        languages: true,
+        tags: true,
         createdAt: true,
       },
     });
 
-    return { success: true, data: projects };
+    return { success: true, message: "Projects Found", data: projects };
   } catch (error) {
     console.error("Error fetching projects:", error);
     return { success: false, message: "Failed to fetch projects" };
   }
 }
+
+// create a db job, that runs everyday midnight, to extract tags from project description
