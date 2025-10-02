@@ -21,7 +21,7 @@ const ProjectStructure = ({
     }));
   };
 
-  const renderStructure = (item, path = "") => {
+  const renderStructure = (item: ProjectStructureItem, path = "") => {
     if (!item) {
       console.error("Undefined item in project structure");
       return null;

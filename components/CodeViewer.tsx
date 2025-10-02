@@ -6,24 +6,27 @@ import "prismjs/components/prism-python";
 import "prismjs/components/prism-java";
 import "prismjs/components/prism-csharp";
 import { ChevronRight, ChevronDown, File } from "lucide-react";
+import { ProjectFile } from "@/@types/project";
 
-const CodeViewer = ({ files }) => {
+const CodeViewer = ({ files }: { files: ProjectFile[] }) => {
   const [activeFile, setActiveFile] = useState(files[0]?.name);
-  const [expandedFolders, setExpandedFolders] = useState({});
+  const [expandedFolders, setExpandedFolders] = useState<
+    Record<string, boolean>
+  >({});
 
   useEffect(() => {
     Prism.highlightAll();
   }, [activeFile]);
 
-  const toggleFolder = (folderPath) => {
+  const toggleFolder = (folderPath: string) => {
     setExpandedFolders((prev) => ({
       ...prev,
       [folderPath]: !prev[folderPath],
     }));
   };
 
-  const getLanguage = (fileName) => {
-    const extension = fileName.split(".").pop().toLowerCase();
+  const getLanguage = (fileName: string) => {
+    const extension = fileName?.split(".").pop()?.toLowerCase() || "";
     switch (extension) {
       case "js":
         return "javascript";
@@ -38,7 +41,7 @@ const CodeViewer = ({ files }) => {
     }
   };
 
-  const renderFileTree = (items, path = "") => {
+  const renderFileTree = (items: ProjectFile[], path = "") => {
     return items.map((item) => {
       const itemPath = `${path}/${item.name}`;
       if (item.type === "folder") {

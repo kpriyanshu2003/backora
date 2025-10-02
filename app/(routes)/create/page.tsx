@@ -27,8 +27,8 @@ import {
 
 interface ProjectStructureItemProps {
   item: ProjectStructureItem;
-  path?: number[];
-  onUpdate: (path: string[], value: ProjectStructureItem[]) => void;
+  path?: (string | number)[];
+  onUpdate: (path: (string | number)[], value: ProjectStructureItem[]) => void;
   onRemove?: () => void;
   isRoot?: boolean;
 }
@@ -120,6 +120,32 @@ export default function Create() {
     } finally {
       setLoading(false);
     }
+  };
+
+  const updateProjectStructure = useCallback(
+    (path: (string | number)[], value: ProjectStructureItem[]): void => {
+      setNewProject((prev) => {
+        const updatedStructure = JSON.parse(
+          JSON.stringify(prev.projectStructure)
+        );
+        let current = updatedStructure;
+
+        for (let i = 0; i < path.length - 1; i++) {
+          current = current[path[i]];
+        }
+        current[path[path.length - 1]] = value;
+
+        return { ...prev, projectStructure: updatedStructure };
+      });
+    },
+    []
+  );
+
+  const parseLanguages = (languages: string): string[] => {
+    return languages
+      .split(",")
+      .map((lang) => lang.trim())
+      .filter(Boolean);
   };
 
   const ProjectStructureItem: React.FC<ProjectStructureItemProps> = ({
@@ -274,32 +300,6 @@ export default function Create() {
         )}
       </div>
     );
-  };
-
-  const updateProjectStructure = useCallback(
-    (path: string[], value: ProjectStructureItem[]): void => {
-      setNewProject((prev) => {
-        const updatedStructure = JSON.parse(
-          JSON.stringify(prev.projectStructure)
-        );
-        let current = updatedStructure;
-
-        for (let i = 0; i < path.length - 1; i++) {
-          current = current[path[i]];
-        }
-        current[path[path.length - 1]] = value;
-
-        return { ...prev, projectStructure: updatedStructure };
-      });
-    },
-    []
-  );
-
-  const parseLanguages = (languages: string): string[] => {
-    return languages
-      .split(",")
-      .map((lang) => lang.trim())
-      .filter(Boolean);
   };
 
   return (

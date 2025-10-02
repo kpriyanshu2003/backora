@@ -15,7 +15,6 @@ import {
   Star,
   Database,
   Terminal,
-  Plus,
   Pencil,
 } from "lucide-react";
 import Link from "next/link";
