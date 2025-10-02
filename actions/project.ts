@@ -82,9 +82,7 @@ export async function getProject(id: string) {
       },
     });
 
-    if (!project) {
-      return { success: false, message: "Project not found" };
-    }
+    if (!project) return { success: false, message: "Project not found" };
 
     // Helper function to rebuild nested structure
     const buildNestedStructure = (
@@ -111,7 +109,7 @@ export async function getProject(id: string) {
       children: [],
     };
 
-    const formattedProject = {
+    const formattedProject: ProjectData = {
       ...project,
       projectStructure: rootStructure,
     };
